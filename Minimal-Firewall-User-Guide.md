@@ -42,11 +42,12 @@ These tabs list all the applications and services that already have firewall rul
 
 On these tabs, you can right-click one or more items to **Edit Rule(s)** (which opens a window to change their status to Allow/Block) or **Delete Rule(s)** to remove all associated firewall rules.
 
-### Advanced, Wildcard, & Undefined Programs Tabs
+### Advanced, Wildcard, Foreign, & Undefined Programs Tabs
 
 * **Advanced Rules:** This tab provides a detailed, technical view of all rules that are not associated with a specific program path, such as rules for ports or system services. You can right-click here to **Create Advanced Rule...** , which opens a powerful rule creation dialog. You can also open the main Windows Firewall console (`wf.msc`) from here.
 * **Wildcard Rules:** Shows any wildcard rules you have created from the "Pending Connections" tab. You can right-click to delete them.
 * **Undefined Programs:** This list is populated when you use the **"Scan Directory for Files..."** option from the main menu. It shows all executable files found in that directory that do not currently have any firewall rules. You can right-click them to create new rules.
+* **Foreign Rules**: This list shows all the rules not created by Minimal Firewall. If you click "Acknowledge All Rules" at the top, the list is cleared, and then you can go back to monitor to make sure no rule was silently added later. 
 
 ***
 
