@@ -29,7 +29,8 @@ For each pending connection, you have several actions:
 
 **Right-Click Menu:** By right-clicking on a pending item, you can:
 
-* **Create Wildcard Rule:** This allows you to create a rule that applies to future versions of a program, even if it's in a different folder. For example, you can create a rule for `C:\Program Files\MyProgram`, and then specify an .exe (or not). The rule will apply to everything in that folder and subfolders (or just to every .exe with the exact name set). 
+* **Create Wildcard Rule:** This allows you to create a rule that applies to future versions of a program, even if it's in a different folder. For example, you can create a rule for C:\Program Files\MyProgram, and then specify an .exe (or not). The path provided must be an actual valid path without wildcard symbols. The rule will apply to everything in that folder and subfolders (or just to every .exe with the exact name set).
+ 
 * **Open File Location:** Shows you where the application's `.exe` file is located on your computer.
 
 ### Programs, Services, & UWP Apps Tabs
