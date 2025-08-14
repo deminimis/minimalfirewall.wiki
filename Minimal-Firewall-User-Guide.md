@@ -2,66 +2,96 @@ Welcome to Minimal Firewall! This guide will walk you through the core features 
 
 ## The Core Concept: Lockdown Mode
 
-The central philosophy of Minimal Firewall is its **Lockdown Mode**. You control this with the padlock icon in the top-left of the main window.
+The central feature of Minimal Firewall is its **Lockdown Mode**, controlled by the padlock icon in the main window's bottom-left corner.
 
-**Locked (Padlock is Closed, Green Background):** This is the secure mode. In this state, all outbound network connections are blocked by default. Any application that tries to access the internet will be stopped until you explicitly approve it. The main status will read "Status: Locked Down".
-
-**Unlocked (Padlock is Open):** In this state, the firewall returns to the default Windows behavior, allowing outbound connections. This is useful if you need to temporarily disable monitoring. The status will read "Status: Unlocked".
-
+- **Locked (Padlock is green):** This is the secure, default-deny mode. When active, all outbound network connections are blocked unless you have explicitly created an "Allow" rule for that application. Any new connection attempt from an unknown application will be stopped and will require your approval.
+    
+- **Unlocked (Padlock is white or black):** In this state, the firewall returns to the default Windows behavior, which typically allows outbound connections. This is useful if you need to temporarily disable the block-by-default policy for troubleshooting.
+    
 
 The goal is to run the application in Lockdown Mode and build a list of trusted applications over time.
 
-
 ## The Main Interface
 
-The application is organized into a series of tabs. You can filter the contents of all lists at any time using the search box at the top of the window.
+The application is organized into tabs on the left side of the window. You can navigate between different functions by clicking these tabs.
 
-### The Pending Connections Tab
+### Dashboard Tab
 
-This is the most important tab and where you will spend most of your time when first using the app. When the firewall is locked, any application that attempts a new network connection will appear here.
+This is your primary control center when Lockdown Mode is active. When the firewall blocks a new, unknown connection attempt, the application responsible will appear in this list.
 
-For each pending connection, you have several actions:
+For each pending connection, you have three immediate actions:
 
-* **Allow:** Creates permanent "Allow" rules for the application's inbound and outbound connections. The application will be permanently trusted and will not ask for permission again.
-* **Block:** Creates permanent "Block" rules. This is useful for applications you never want to allow internet access.
-* **Allow Temp...:** Clicking this button reveals a context menu allowing you to create a temporary rule for a set number of minutes (e.g., 1, 5, 10). This is perfect for installers or updaters that only need momentary access. After the time expires, the rule is automatically deleted.
-* **Ignore:** Dismisses the notification for this application for a few minutes. The connection remains blocked, but the app won't keep generating new pending entries immediately.
+- **Allow:** Creates a permanent "Allow" rule for the application's outbound connections. The application will be trusted and will not trigger an alert again.
+    
+- **Block:** Creates a permanent "Block" rule. This is useful for applications you never want to allow internet access.
+    
+- **Ignore:** Temporarily snoozes notifications for the application for a few minutes. The connection remains blocked, but the app won't keep generating new entries on the dashboard immediately.
+    
 
-**Right-Click Menu:** By right-clicking on a pending item, you can:
+### Rules Tab
 
-* **Create Wildcard Rule:** This allows you to create a rule that applies to future versions of a program, even if it's in a different folder. For example, you can create a rule for C:\Program Files\MyProgram, and then specify an .exe (or not). The path provided must be an actual valid path without wildcard symbols. The rule will apply to everything in that folder and subfolders (or just to every .exe with the exact name set).
- 
-* **Open File Location:** Shows you where the application's `.exe` file is located on your computer.
+This tab provides a comprehensive list of all firewall rules managed by the application. You can filter the view to see specific types of rules:
 
-### Programs, Services, & UWP Apps Tabs
+- **Service:** Rules for background Windows Services.
+    
+- **UWP:** Rules for Microsoft Store / Universal Windows Platform applications.
+    
+- **Wildcard:** Rules that apply to all executables within a specific folder.
+    
+- **Advanced:** Detailed rules that may specify protocols, ports, or IP addresses.
+    
 
-These tabs list all the applications and services that already have firewall rules created by you or another application.
+You can right-click on any rule in this list to
 
-* **Programs:** Shows standard applications (`.exe` files).
-* **Services:** Shows background Windows Services that have network rules. The name shown is the service's Display Name.
-* **UWP Apps:** Shows Microsoft Store / UWP applications. 
+**delete it** or modify its status (e.g., change from "Allow" to "Block").
 
-On these tabs, you can right-click one or more items to **Edit Rule(s)** (which opens a window to change their status to Allow/Block) or **Delete Rule(s)** to remove all associated firewall rules.
+### Audit Tab
 
-### Advanced, Wildcard, Foreign, & Undefined Programs Tabs
+This tab shows a list of firewall rules that were created, modified, or deleted by external processes—not by Minimal Firewall. This is a powerful feature for monitoring if other software is silently changing your security settings. For each detected change, you can:
 
-* **Advanced Rules:** This tab provides a detailed, technical view of all rules that are not associated with a specific program path, such as rules for ports or system services. You can right-click here to **Create Advanced Rule...** , which opens a powerful rule creation dialog. You can also open the main Windows Firewall console (`wf.msc`) from here.
-* **Wildcard Rules:** Shows any wildcard rules you have created from the "Pending Connections" tab. You can right-click to delete them.
-* **Undefined Programs:** This list is populated when you use the **"Scan Directory for Files..."** option from the main menu. It shows all executable files found in that directory that do not currently have any firewall rules. You can right-click them to create new rules.
-* **Foreign Rules**: This list shows all the rules not created by Minimal Firewall. If you click "Acknowledge All Rules" at the top, the list is cleared, and then you can go back to monitor to make sure no rule was silently added later. 
+- **Accept:** Acknowledges the rule and incorporates it into the main group, treating it as a trusted rule.
+    
+- **Delete:** Removes the foreign rule from the Windows Firewall.
+    
+- **Ignore:** Acknowledges the rule and hides it from future scans, without deleting or accepting it.
+    
 
-***
+### Groups Tab
 
-### The Settings Menu (☰)
+This tab lists all firewall rule groups you have created. You can quickly enable or disable an entire group of rules with a single click of the toggle switch, which is useful for managing related applications together.
 
-Clicking the "hamburger" menu icon in the top-left corner reveals several settings:
+### Live Connections Tab
 
-* **Close to Tray:** If checked, closing the main window will minimize it to the system tray icon instead of exiting the application.
-* **Start on System Startup:** If checked, adds the application to your startup folder so it runs automatically when you log in to Windows.
-* **Use Dark Mode:** Toggles between the light and dark themes.
-* **Show System Rules:** When unchecked, this hides many of the default Windows rules from the lists, making it easier to see the rules you have created.
-* **Enable Popups:** If checked, a notification window will pop up whenever a new connection is blocked, in addition to it appearing in the "Pending Connections" tab.
-* **Enable Event Logging:** Creates a `user_log.txt` file in the application's folder that logs all actions, such as rule creation and setting changes, for troubleshooting.
-* **Scan Directory for Files...:** Opens a folder picker to scan a directory for executables, which will then appear in the "Undefined Programs" tab
+This tab provides a real-time monitor of all active TCP network connections on your system. It displays the
 
+**Process Name**, **Remote Address**, and **Remote Port** for each connection. You can right-click any connection to:
 
+- **Kill Process:** Immediately terminate the process responsible for the connection.
+    
+- **Block Remote IP:** Create a new firewall rule to block all future connections to that specific remote IP address.
+    
+
+## Creating Rules
+
+You can proactively create rules from the **Rules** tab:
+
+- **Create Rule:** Opens a dialog allowing you to create a simple rule for a specific program or a wildcard rule for an entire folder.
+    
+- **Advanced Rule:** Opens a powerful editor where you can define every aspect of a rule, including direction, protocol, ports, local/remote IP addresses, and more.
+    
+
+### Settings Tab
+
+This tab contains various options to configure the application's behavior:
+
+- **Close to tray:** When checked, closing the window minimizes the app to the system tray instead of exiting.
+    
+- **Start with Windows:** If checked, the application will run automatically when you log in.
+    
+- **Dark Mode:** Toggles the application between light and dark themes.
+    
+- **Enable pop-up notifications:** In addition to appearing on the Dashboard, blocked connections will trigger a pop-up window for immediate action.
+    
+- **Enable logging:** Creates log files in the application's folder for troubleshooting purposes.
+    
+- **Enable Live Connections:** Toggles the real-time traffic monitor on the Live Connections tab.
