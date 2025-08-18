@@ -26,6 +26,12 @@ For each pending connection, you have three immediate actions:
 - **Block:** Creates a permanent "Block" rule. This is useful for applications you never want to allow internet access.
     
 - **Ignore:** Temporarily snoozes notifications for the application for a few minutes. The connection remains blocked, but the app won't keep generating new entries on the dashboard immediately.
+
+- **Temporarily allow:** Let's you set an allow or a certain period of time; after which it deletes the rule. 
+
+- **Create Wildcard Rule:** Let's you choose a folder to auto block or allow for all .exe in that folder and subfolders. You can also specify the name of certain .exe to be affected only. 
+
+- **Trust Publisher:** If you have this turned on in the settings, you can trust certain publishers, so that their apps (signed with their digital certs) are always allowed. 
     
 
 ### Rules Tab
