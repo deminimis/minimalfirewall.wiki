@@ -101,3 +101,10 @@ This tab contains various options to configure the application's behavior:
 - **Enable logging:** Creates log files in the application's folder for troubleshooting purposes.
     
 - **Enable Live Connections:** Toggles the real-time traffic monitor on the Live Connections tab.
+
+
+# Uninstall
+
+It's a portable app, so there is nothing to install. But if you want to delete all MFW rules, then open Powershell as admin and type: `Remove-NetFirewallRule -Group "Minimal Firewall*", "Minimal Firewall - MFW", "Minimal Firewall (Wildcard) - MFW"`
+
+Alternatively, if you want to revert Windows Firewall to default, go to the settings tab and click Open Windows Firewall. On the right you should see a setting that says "Restore Default Policy." 
