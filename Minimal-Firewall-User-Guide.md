@@ -1,94 +1,103 @@
-Welcome to Minimal Firewall! This guide will walk you through the core features of the application and how to use it to secure your computer.
-
 ## The Core Concept: Lockdown Mode
 
-The central feature of Minimal Firewall is its **Lockdown Mode**, controlled by the padlock icon in the main window's bottom-left corner.
+The central feature of Minimal Firewall is **Lockdown Mode**, controlled by the padlock icon in the main window's bottom-left corner.
 
 - **Locked (Padlock is green):** This is the secure, default-deny mode. When active, all outbound network connections are blocked unless you have explicitly created an "Allow" rule for that application. Any new connection attempt from an unknown application will be stopped and will require your approval.
     
-- **Unlocked (Padlock is white or black):** In this state, the firewall returns to the default Windows behavior, which typically allows outbound connections. This is useful if you need to temporarily disable the block-by-default policy for troubleshooting.
+- **Unlocked (Padlock is white/black):** In this state, the firewall returns to the default Windows behavior, which allows outbound connections. This is useful if you need to temporarily disable the block-by-default policy for troubleshooting.
     
 
-The goal is to run the application in Lockdown Mode and build a list of trusted applications over time.
+The goal is to enable Lockdown Mode and build a list of trusted applications over time.
 
-## The Main Interface
+## Your First Steps
 
-The application is organized into tabs on the left side of the window. You can navigate between different functions by clicking these tabs.
-
-### Dashboard Tab
-
-This is your primary control center when Lockdown Mode is active. When the firewall blocks a new, unknown connection attempt, the application responsible will appear in this list.
-
-For each pending connection, you have three immediate actions:
-
-- **Allow:** Creates a permanent "Allow" rule for the application's outbound connections. The application will be trusted and will not trigger an alert again.
+1. Launch the application.
     
-- **Block:** Creates a permanent "Block" rule. This is useful for applications you never want to allow internet access.
+2. Click the **padlock icon** to enable Lockdown Mode. The icon will turn green.
     
-- **Ignore:** Temporarily snoozes notifications for the application for a few minutes. The connection remains blocked, but the app won't keep generating new entries on the dashboard immediately.
-
-- **Temporarily allow:** Let's you set an allow or a certain period of time; after which it deletes the rule. 
-
-- **Create Wildcard Rule:** Let's you choose a folder to auto block or allow for all .exe in that folder and subfolders. You can also specify the name of certain .exe to be affected only. 
-
-- **Trust Publisher:** If you have this turned on in the settings, you can trust certain publishers, so that their apps (signed with their digital certs) are always allowed. 
+3. Go about your normal computer use. When a program needs internet access for the first time, it will be blocked.
     
+4. Handle the alert on the **Dashboard** tab or via a pop-up to allow or block it.
+    
+
+## Handling Connection Alerts
+
+When Lockdown Mode blocks a new connection, you will be notified in one of two ways, which can be configured in the Settings tab.
+
+1. **Dashboard Alert (Default):** The blocked application appears in a list on the **Dashboard** tab.
+    
+2. **Pop-up Notification:** An immediate pop-up window appears, demanding action.
+    
+
+For each blocked application, you have several options:
+
+- **Allow:** Creates a permanent rule to allow all future outbound connections for this program.
+    
+- **Block:** Creates a permanent rule to block all future outbound connections for this program.
+    
+- **Ignore:** Dismisses the alert for a few minutes. The connection remains blocked, and the application will not generate new alerts during this time.
+    
+- **Allow Temporarily:** By right-clicking an item (or using the drop-down in the pop-up), you can allow the connection for a set duration (e.g., 5 minutes, 1 hour). After the time expires, the temporary rule is automatically deleted.
+    
+- **Create Wildcard Rule:** This allows you to create a rule for an entire folder, which is ideal for programs that update frequently.
+    
+- **Trust Publisher:** If the application is digitally signed, you can choose to always trust the publisher. Any application signed by that same publisher will be automatically allowed in the future.
+    
+
+## Managing Your Firewall Rules
+
+The main interface is organized into several tabs for managing and monitoring your rules.
 
 ### Rules Tab
 
-This tab provides a comprehensive list of all firewall rules managed by the application. You can filter the view to see specific types of rules:
+This tab provides a comprehensive list of all firewall rules managed by the application. You can filter the view using the checkboxes at the top to show specific rule types like Programs, Services, UWP apps, or Wildcard rules.
 
-- **Service:** Rules for background Windows Services.
+Right-clicking a rule allows you to:
+
+- **Allow/Block:** Change the rule's action for inbound or outbound connections.
     
-- **UWP:** Rules for Microsoft Store / Universal Windows Platform applications.
+- **Edit Rule:** Open the advanced rule editor to modify any aspect of the rule.
     
-- **Wildcard:** Rules that apply to all executables within a specific folder.
+- **Delete Rule(s):** Permanently remove the selected rule(s).
     
-- **Advanced:** Detailed rules that may specify protocols, ports, or IP addresses.
+- **Open File Location:** If the rule applies to a specific program, this opens its location in File Explorer.
     
 
-You can right-click on any rule in this list to
+### Wildcard Rules Tab
 
-**delete it** or modify its status (e.g., change from "Allow" to "Block").
-
-### Audit Tab
-
-This tab shows a list of firewall rules that were created, modified, or deleted by external processes—not by Minimal Firewall. This is a powerful feature for monitoring if other software is silently changing your security settings. For each detected change, you can:
-
-- **Accept:** Acknowledges the rule and incorporates it into the main group, treating it as a trusted rule.
-    
-- **Delete:** Removes the foreign rule from the Windows Firewall.
-    
-- **Ignore:** Acknowledges the rule and hides it from future scans, without deleting or accepting it.
-    
+Here you can manage rules that apply to entire folders. This is very useful for portable applications or programs like web browsers that frequently change their executable files upon updating. You can add, edit, or delete wildcard rules from this screen.
 
 ### Groups Tab
 
-This tab lists all firewall rule groups you have created. You can quickly enable or disable an entire group of rules with a single click of the toggle switch, which is useful for managing related applications together.
+This tab lists all custom rule groups you have created. You can quickly enable or disable an entire group of related rules with a single click of the toggle switch.
+
+## Monitoring & Auditing
+
+### Audit Tab
+
+This tab is your security watchdog. It displays a list of firewall rules that were created, modified, or deleted by external processes (i.e. not by Minimal Firewall). This is a powerful feature for monitoring if other software is silently changing your security settings.
+
+For each detected change, you can:
+
+- **Accept:** Acknowledges the rule and moves it under Minimal Firewall's management.
+    
+- **Delete:** Removes the foreign rule from the Windows Firewall.
+    
 
 ### Live Connections Tab
 
-This tab provides a real-time monitor of all active TCP network connections on your system. It displays the
-
-**Process Name**, **Remote Address**, and **Remote Port** for each connection. You can right-click any connection to:
+This tab provides a real-time monitor of all active TCP network connections on your system. It displays the process name, local and remote IP addresses, and the connection state. Right-clicking a connection lets you:
 
 - **Kill Process:** Immediately terminate the process responsible for the connection.
     
-- **Block Remote IP:** Create a new firewall rule to block all future connections to that specific remote IP address.
+- **Block Remote IP:** Instantly create a new firewall rule to block all future connections to that specific remote IP address.
     
 
-## Creating Rules
+## Settings & Maintenance
 
-You can proactively create rules from the **Rules** tab:
+The **Settings** tab contains options to configure the application and perform maintenance tasks.
 
-- **Create Rule:** Opens a dialog allowing you to create a simple rule for a specific program or a wildcard rule for an entire folder.
-    
-- **Advanced Rule:** Opens a powerful editor where you can define every aspect of a rule, including direction, protocol, ports, local/remote IP addresses, and more.
-    
-
-### Settings Tab
-
-This tab contains various options to configure the application's behavior:
+#### Behavior
 
 - **Close to tray:** When checked, closing the window minimizes the app to the system tray instead of exiting.
     
@@ -96,15 +105,30 @@ This tab contains various options to configure the application's behavior:
     
 - **Dark Mode:** Toggles the application between light and dark themes.
     
-- **Enable pop-up notifications:** In addition to appearing on the Dashboard, blocked connections will trigger a pop-up window for immediate action.
-    
-- **Enable logging:** Creates log files in the application's folder for troubleshooting purposes.
+- **Enable pop-up notifications:** Triggers a pop-up window for blocked connections in addition to the dashboard alert.
     
 - **Enable Live Connections:** Toggles the real-time traffic monitor on the Live Connections tab.
+    
 
+#### Rule Management
 
-# Uninstall
+- **Export Rules:** Saves all of your current Minimal Firewall rules (including standard, advanced, and wildcard rules) to a single JSON backup file.
+    
+- **Import & Add Rules:** Adds rules from a backup file to your existing rule set.
+    
+- **Import & Replace Rules:** Deletes all current Minimal Firewall rules before importing the rules from a backup file.
+    
+- **Clean Up Orphaned Rules:** Scans for and deletes rules that point to applications that no longer exist on your system.
+    
+- **Delete all Minimal Firewall rules:** Permanently removes all rules created by this application.
+    
+- **Revert Windows Firewall:** Resets your entire Windows Firewall configuration to its default state, deleting all custom rules from any source.
+    
 
-It's a portable app, so there is nothing to install. But if you want to delete all MFW rules, then open Powershell as admin and type: `Remove-NetFirewallRule -Group "Minimal Firewall*", "Minimal Firewall - MFW", "Minimal Firewall (Wildcard) - MFW"`
+## Uninstalling
 
-Alternatively, if you want to revert Windows Firewall to default, go to the settings tab and click Open Windows Firewall. On the right you should see a setting that says "Restore Default Policy." 
+Because Minimal Firewall is a portable application, there is no formal uninstallation process.
+
+1. To remove all rules created by the application, navigate to the **Settings** tab and click the **"Delete all Minimal Firewall rules"** button.
+    
+2. Close the application and delete the executable file (`MinimalFirewall.exe`) and any `.json` or `.txt` configuration files in the same folder.
