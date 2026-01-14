@@ -67,6 +67,18 @@ Right-clicking a rule allows you to:
 
 Here you can manage rules that apply to entire folders. This is very useful for portable applications or programs like web browsers that frequently change their executable files upon updating. You can add, edit, or delete wildcard rules from this screen.
 
+Regex:
+
+|**Rule Type**|**Input Pattern**|**Matches ✅**|**Does Not Match ❌**|
+|---|---|---|---|
+|**Folder**|`C:\Games\*`|`C:\Games\Steam`<br><br>  <br><br>`C:\Games\Epic`|`C:\Work\Docs`|
+|**Folder**|`C:\Users\*\AppData`|`C:\Users\John\AppData`<br><br>  <br><br>`C:\Users\Admin\AppData`|`C:\Users\Public\Docs`|
+|**File**|`*.exe`|`game.exe`<br><br>  <br><br>`launcher.exe`|`game.dll`|
+|**File**|`app_v?.exe`|`app_v1.exe`<br><br>  <br><br>`app_v2.exe`|`app_v10.exe`|
+|**Mixed**|`C:\Builds\*\Debug\*.exe`|`C:\Builds\ProjectA\Debug\run.exe`|`C:\Builds\ProjectA\Release\run.exe`|
+
+
+
 ### Groups Tab
 
 This tab lists all custom rule groups you have created. You can quickly enable or disable an entire group of related rules with a single click of the toggle switch.
