@@ -87,13 +87,17 @@ This tab lists all custom rule groups you have created. You can quickly enable o
 
 ### Audit Tab
 
-This tab is your security watchdog. It displays a list of firewall rules that were created, modified, or deleted by external processes (i.e. not by Minimal Firewall). This is a powerful feature for monitoring if other software is silently changing your security settings.
+This tab acts as your historical ledger and security watchdog. It actively monitors for firewall rules created by Windows or third-party applications behind your back. Instead of requiring you to manually accept or quarantine every change, Minimal Firewall automatically intercepts and handles them to ensure your Lockdown Mode is never bypassed.
 
-For each detected change, you can:
+The grid features an Intervention column and is color-coded so you can see exactly what the firewall did:
 
-- **Accept:** Acknowledges the rule and moves it under Minimal Firewall's management.
-    
-- **Delete:** Removes the foreign rule from the Windows Firewall.
+- Auto-Disabled (OS) [Gray]: When Windows automatically creates a new "Allow" rule, Minimal Firewall silently disables it so your default-deny policy remains intact.
+
+- OS Block Rule (Retained) [Red]: If Windows explicitly creates a "Block" rule, the app retains it by default for maximum security.
+
+- User Allowed / Blocked [Green / Red]: Third-party rules that triggered a prompt and were handled by your input.
+
+By right-clicking any entry in the ledger, you can manually Enable/Disable the rule, Delete it entirely, or Open File Location to investigate the associated program.
     
 
 ### Live Connections Tab
@@ -120,6 +124,8 @@ The **Settings** tab contains options to configure the application and perform m
 - **Enable pop-up notifications:** Triggers a pop-up window for blocked connections in addition to the dashboard alert.
     
 - **Enable Live Connections:** Toggles the real-time traffic monitor on the Live Connections tab.
+
+- **Automatically disable OS block rules:** By default, Minimal Firewall disables OS Allow rules but retains OS Block rules for maximum safety. Checking this box forces the app to automatically disable ALL Windows-created rules, giving you absolute, granular control over your rule list.
     
 
 #### Rule Management
