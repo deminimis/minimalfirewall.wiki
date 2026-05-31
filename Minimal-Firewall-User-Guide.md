@@ -61,6 +61,25 @@ Right-clicking a rule allows you to:
 - **Delete Rule(s):** Permanently remove the selected rule(s).
     
 - **Open File Location:** If the rule applies to a specific program, this opens its location in File Explorer.
+
+#### Domain Blocking
+Domain blocking allows you to control network traffic based on website addresses (like example.com or *.updates.com) rather than just IP addresses or applications. This gives you surgical precision over exactly where your applications are allowed to communicate.
+
+Because Minimal Firewall operates primarily in a default-deny Lockdown Mode, domain rules are incredibly powerful. Here is how Allow and Block domain rules function differently:
+
+- **Allow Domain Rules**: When you create an Allow rule for a specific domain on an application, you are granting it strictly limited access. Instead of giving the program a blank check to access the entire internet, an Allow domain rule ensures the program can only connect to that specific website.
+
+- **Block Domain Rules**: Block rules are used when you have already given an application general internet access (a standard Allow rule), but you want to restrict it from reaching specific destinations. Block rules take priority, meaning the firewall will sever connections to the blocked domain even if the application is otherwise trusted. 
+
+- **Wildcards in Domains**: Just like file paths, you can use asterisks (*) in your domain rules to cover subdomains. For example, blocking *.tracker.com will automatically block api.tracker.com, ads.tracker.com, and the main domain itself.
+
+> *Note: Web browsers: They operate differently, and firewall-level domain blocking will not work reliably for them. Modern browsers often use encrypted DNS (DNS-over-HTTPS) and complex connection routing that bypass standard application-level filters. You should use dedicated browser extensions (like uBlock Origin) or a network-level DNS blocker (like Pi-hole or NextDNS) to manage website, ad, and tracker blocking within your browser.* 
+
+> *Note: VPNs and Proxy Clients: These applications encrypt and tunnel all your network traffic. Once a VPN is active, Minimal Firewall will only see the connection to the VPN server's IP address, completely hiding the specific domains you are visiting.*
+
+> *Note: Encrypted DNS Tools: Any application programmed to use its own secure DNS resolver (like Cloudflare's 1.1.1.1 app, ustom DoH/DoT clients, or dns-crypt-proxy) will bypass the operating system's standard domain resolution, rendering domain-based firewall rules blind to their traffic.*
+
+> *Antivirus Web Shields: Some security suites intercept your web traffic before it reaches the firewall. If your antivirus uses a local proxy to scan web traffic, Minimal Firewall will see the traffic coming from the antivirus, not the original application, which can break domain rules.* 
     
 
 ### Wildcard Rules Tab
