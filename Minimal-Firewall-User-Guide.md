@@ -63,30 +63,30 @@ Right-clicking a rule allows you to:
 - **Open File Location:** If the rule applies to a specific program, this opens its location in File Explorer.
 
 #### Domain Blocking
-Domain blocking allows you to control network traffic based on website addresses (like example.com or *.updates.com) rather than just IP addresses or applications. This gives you surgical precision over exactly where your applications are allowed to communicate.
+Domain blocking allows you to control network traffic using specific hostnames, such as example.com or api.example.com, rather than manually entering IP addresses. Minimal Firewall resolves each hostname to its current IP addresses and creates the corresponding Windows Firewall rules.
 
-Because Minimal Firewall operates primarily in a default-deny Lockdown Mode, domain rules are incredibly powerful. Here is how Allow and Block domain rules function differently:
+Because Minimal Firewall primarily operates in a default-deny Lockdown Mode, Allow and Block domain rules serve different purposes:
 
-- **Allow Domain Rules**: When you create an Allow rule for a specific domain on an application, you are granting it strictly limited access. Instead of giving the program a blank check to access the entire internet, an Allow domain rule ensures the program can only connect to that specific website.
-
-- **Block Domain Rules**: Block rules are used when you have already given an application general internet access (a standard Allow rule), but you want to restrict it from reaching specific destinations. Block rules take priority, meaning the firewall will sever connections to the blocked domain even if the application is otherwise trusted. 
-
-- **Wildcards in Domains**: Just like file paths, you can use asterisks (*) in your domain rules to cover subdomains. For example, blocking *.tracker.com will automatically block api.tracker.com, ads.tracker.com, and the main domain itself.
-
-> *Note: Web browsers: They operate differently, and firewall-level domain blocking will not work reliably for them. Modern browsers often use encrypted DNS (DNS-over-HTTPS) and complex connection routing that bypass standard application-level filters. You should use dedicated browser extensions (like uBlock Origin) or a network-level DNS blocker (like Pi-hole or NextDNS) to manage website, ad, and tracker blocking within your browser.* 
-
-> *Note: VPNs and Proxy Clients: These applications encrypt and tunnel all your network traffic. Once a VPN is active, Minimal Firewall will only see the connection to the VPN server's IP address, completely hiding the specific domains you are visiting.*
-
-> *Note: Encrypted DNS Tools: Any application programmed to use its own secure DNS resolver (like Cloudflare's 1.1.1.1 app, ustom DoH/DoT clients, or dns-crypt-proxy) will bypass the operating system's standard domain resolution, rendering domain-based firewall rules blind to their traffic.*
-
-> *Antivirus Web Shields: Some security suites intercept your web traffic before it reaches the firewall. If your antivirus uses a local proxy to scan web traffic, Minimal Firewall will see the traffic coming from the antivirus, not the original application, which can break domain rules.* 
+- **Allow Domain Rules:** An Allow domain rule permits an application to connect to the IP addresses currently associated with a specific hostname. In Lockdown Mode, this can provide more limited access than creating a general Allow rule for the application. If another rule already grants the application broader network access, the domain rule does not restrict that broader rule.
     
+- **Block Domain Rules:** A Block domain rule prevents an application from connecting to the IP addresses currently associated with a specific hostname. This is useful when an application has general internet access but should be prevented from reaching a particular destination. Windows Firewall block rules take precedence over conflicting allow rules.
+    
+- **Exact Hostnames Required:** Domain wildcards are not currently supported. Enter each hostname separately, such as `example.com`, `api.example.com`, and `ads.example.com`. An entry such as `*.example.com` cannot be resolved and will be rejected. Adding `example.com` does not automatically include its subdomains.
+    
+
+> **Web browsers:** Firewall-level domain rules may not work reliably for web browsers. Modern browsers may use encrypted DNS, shared connections, content delivery networks, and other connection-routing techniques. Consider using a browser extension such as uBlock Origin or a DNS filtering service to control websites, advertisements, and trackers within a browser.
+
+> **VPN and proxy clients:** These applications may tunnel network traffic through an intermediary. Minimal Firewall may see only the connection to the VPN or proxy server rather than the final destinations being accessed through it.
+
+> **Encrypted DNS tools:** An application that uses its own DNS resolver, including custom DNS-over-HTTPS or DNS-over-TLS clients, may resolve hostnames independently of the operating system. Minimal Firewall's domain rules are based on the IP addresses it resolves for the configured hostname and do not inspect an application's DNS requests.
+
+> **Antivirus web shields:** Some security suites route web traffic through a local proxy for inspection. In that configuration, Minimal Firewall may see the connection as originating from the antivirus or proxy process rather than from the original application.
 
 ### Wildcard Rules Tab
 
-Here you can manage rules that apply to entire folders. This is very useful for portable applications or programs like web browsers that frequently change their executable files upon updating. You can add, edit, or delete wildcard rules from this screen.
+Here you can manage rules  that use file-path patterns to cover executables locate in specific folders. This is useful for portable applications and programs that place updated executables in changing subfolders. You can add, edit, or delete file-path wildcard rules from this screen.
 
-Regex:
+File-path wildcard examples:
 
 |**Rule Type**|**Input Pattern**|**Matches ✅**|**Does Not Match ❌**|
 |---|---|---|---|
